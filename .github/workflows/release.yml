@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  phar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # the lowest version, as the dependencies must work with it
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: phar, zip, zlib
+          coverage: none
+          tools: box
+
+      - run: composer update --no-dev --no-interaction --no-progress
+
+      - run: box compile
+
+      - name: Check the version
+        run: build/distill-cli.phar --version --no-ansi | grep -F " ${GITHUB_REF_NAME#v}"
+
+      - run: sha256sum distill-cli.phar > distill-cli.phar.sha256
+        working-directory: build
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes
+          gh release upload "$GITHUB_REF_NAME" build/distill-cli.phar build/distill-cli.phar.sha256 --clobber

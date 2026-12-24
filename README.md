@@ -1,58 +1,42 @@
 # distill-cli: Command line tool to extract files from compressed archives
 
-[![Build Status](https://secure.travis-ci.org/raulfraile/distill-cli.png)](http://travis-ci.org/raulfraile/distill-cli)
+[![Tests](https://github.com/raulfraile/distill-cli/actions/workflows/tests.yml/badge.svg)](https://github.com/raulfraile/distill-cli/actions/workflows/tests.yml)
 [![Latest Stable Version](https://poser.pugx.org/raulfraile/distill-cli/v/stable.png)](https://packagist.org/packages/raulfraile/distill-cli)
 [![Total Downloads](https://poser.pugx.org/raulfraile/distill-cli/downloads.png)](https://packagist.org/packages/raulfraile/distill-cli)
 [![Latest Unstable Version](https://poser.pugx.org/raulfraile/distill-cli/v/unstable.png)](https://packagist.org/packages/raulfraile/distill-cli)
 
 `distill-cli` is a command line tool to extract files from compressed archives. It relies on the [raulfraile/distill](https://github.com/raulfraile/distill)
-library to extract files from `bz2`, `gz`, `phar`, `rar`, `tar`, `tar.bz2`, `tar.gz`, `tar.xz`, `7z`, `xz`
-and `zip` archives.
+library to extract files from `zip`, `rar`, `7z`, `tar`, `tar.gz`, `tar.bz2`, `tar.xz`, `gz`, `bz2`, `xz`, `phar`, `cab`,
+`iso`, `deb`, `rpm` and other formats. Some of them need PHP extensions or other commands, such as `7z` or `unrar`.
 
 ## Installation
 
-### Locally
+PHP 8.2 or higher is needed.
 
-Download the [distill-cli.phar](https://github.com/raulfraile/distill-cli/raw/master/bin/distill-cli.phar) file and store it somewhere on your computer.
+### Phar
 
-### Globally (manual)
-
-You can run these commands to easily access distill-cli from anywhere on your system:
-
-```
-$ sudo wget https://raw.githubusercontent.com/raulfraile/distill-cli/master/bin/distill-cli.phar -O /usr/local/bin/distill-cli
-```
-
-or with curl:
+Download the [latest version](https://github.com/raulfraile/distill-cli/releases/latest/download/distill-cli.phar) and
+make it executable:
 
 ```
-$ sudo curl https://raw.githubusercontent.com/raulfraile/distill-cli/master/bin/distill-cli.phar -o /usr/local/bin/distill-cli
-```
-
-then:
-
-```
+$ sudo curl -fL https://github.com/raulfraile/distill-cli/releases/latest/download/distill-cli.phar -o /usr/local/bin/distill-cli
 $ sudo chmod a+x /usr/local/bin/distill-cli
 ```
 
-Then, just run `distill-cli`.
+To update it, run `distill-cli self-update`, with `sudo` if it is needed to write the file.
 
-### Globally (Composer)
-
-To install `distill-cli`, install Composer and issue the following command:
+### Composer
 
 ```
-$ ./composer.phar global require raulfraile/distill-cli @stable
+$ composer global require raulfraile/distill-cli
 ```
 
-Then, make sure you have ~/.composer/vendor/bin in your PATH, and you're good to go:
-
-export PATH="$PATH:$HOME/.composer/vendor/bin"
+Make sure that the directory shown by `composer global config bin-dir --absolute` is in your `PATH`.
 
 ## Usage
 
 ```
-$ distill-cli command file [target]
+$ distill-cli extract file [target]
 ```
 
 Example:
@@ -60,6 +44,14 @@ Example:
 ```
 $ distill-cli extract archive.tar.gz path/
 ```
+
+The files are extracted to the current directory if there is no target. The exit code is `0` if everything is right, and
+`1` otherwise.
+
+## Releases
+
+Change `Application::VERSION` and push a tag with the same version, such as `v2.0.0`. GitHub Actions builds the phar and
+adds it to the release.
 
 ## Credits
 

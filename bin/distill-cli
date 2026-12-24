@@ -1,0 +1,12 @@
+#!/usr/bin/env php
+<?php
+
+if (PHP_VERSION_ID < 80200) {
+    fwrite(STDERR, 'distill-cli needs PHP 8.2 or higher, and this is '.PHP_VERSION."\n");
+    exit(1);
+}
+
+// Composer defines the path when it is installed as a dependency or globally
+require isset($_composer_autoload_path) ? $_composer_autoload_path : __DIR__.'/../vendor/autoload.php';
+
+(new Distill\Cli\Application())->run();

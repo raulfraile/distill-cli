@@ -13,18 +13,20 @@
         }
     ],
     "autoload": {
-        "psr-0": { "Distill\\": "src/" }
+        "psr-4": { "Distill\\Cli\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "Distill\\Cli\\Tests\\": "tests/" }
     },
     "require": {
-        "php": ">=5.4.0",
-        "raulfraile/distill": "~0.9",
-        "symfony/console": "~2.5"
+        "php": ">=8.2",
+        "raulfraile/distill": "^1.0",
+        "symfony/console": "^6.4 || ^7.4 || ^8.0"
     },
     "require-dev": {
-        "raulfraile/ladybug": "~1.0"
+        "phpunit/phpunit": "^11.5"
     },
     "bin": [
-        "distill-cli"
-    ],
-    "minimum-stability": "stable"
+        "bin/distill-cli"
+    ]
 }
